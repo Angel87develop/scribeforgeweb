@@ -18,6 +18,8 @@
       movida: (t, n) => `“${t}” is now scene ${n}.`,
       copiar: "Copy",
       copiado: "Copied",
+      aClaro: "Switch to the light theme",
+      aOscuro: "Switch to the dark theme",
       escenas: [
         { titulo: "Twelve or Thirteen", resumen: "Tadea counts one stroke too many. The rope is still hanging in the kitchen.",
           texto: ["The night before they came to melt it down, the bell of Bajamar struck thirteen. Tadea counted from her bed.", "Bells don’t make mistakes. Whoever pulls the rope makes mistakes."] },
@@ -35,6 +37,8 @@
       movida: (t, n) => `«${t}» es ahora la escena ${n}.`,
       copiar: "Copiar",
       copiado: "Copiado",
+      aClaro: "Cambiar al tema claro",
+      aOscuro: "Cambiar al tema oscuro",
       escenas: [
         { titulo: "Doce o trece", resumen: "Tadea cuenta un toque de más. La cuerda sigue colgada en la cocina.",
           texto: ["La noche antes de que vinieran a fundirla, la campana de Bajamar dio trece toques. Tadea los contó desde la cama.", "Las campanas no se equivocan. Se equivoca quien tira de la cuerda."] },
@@ -58,6 +62,23 @@
   if (location.search.includes("lang=")) {
     try { history.replaceState(null, "", location.pathname + location.hash); } catch { /* Abierta como archivo. */ }
   }
+
+  /* ---- Tema: oscuro de entrada; la elección queda guardada y se aplica en el <head> ---- */
+
+  const raiz = document.documentElement, botonTema = $("#tema");
+  const rotularTema = () => {
+    const texto = raiz.dataset.theme === "dark" ? TEXTOS.aClaro : TEXTOS.aOscuro;
+    botonTema.title = texto;
+    botonTema.setAttribute("aria-label", texto);
+  };
+  botonTema.addEventListener("click", () => {
+    const tema = raiz.dataset.theme === "dark" ? "light" : "dark";
+    raiz.dataset.theme = tema;
+    $('meta[name="theme-color"]').content = getComputedStyle(raiz).getPropertyValue("--papel").trim();
+    try { localStorage.setItem("theme", tema); } catch { /* Sin almacenamiento dura lo que la visita. */ }
+    rotularTema();
+  });
+  rotularTema();
 
   /* ---- Cabecera ---- */
 

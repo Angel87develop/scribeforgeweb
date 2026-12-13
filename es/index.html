@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html data-theme="dark" lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScribeForge: escribe tu novela por escenas</title>
 <meta name="description" content="Programa de escritura para Windows. Divide la historia en escenas, escríbelas en el orden que quieras y compílalas en un solo libro. Sin cuentas y sin nube.">
-<meta name="theme-color" content="#fbfbf8">
+<meta name="theme-color" content="#10141d">
+<script>
+/* Tema: oscuro salvo que se haya elegido el claro. Se pone antes de pintar nada. */
+try {
+  if (localStorage.getItem("theme") === "light") {
+    document.documentElement.dataset.theme = "light";
+    document.querySelector('meta[name="theme-color"]').content = "#fbfbf8";
+  }
+} catch (e) { /* Storage is blocked: dark. */ }
+</script>
 <meta property="og:title" content="ScribeForge: escribe tu novela por escenas">
 <meta property="og:description" content="Divide la historia en escenas, escríbelas en el orden que quieras y compílalas en un solo libro.">
 <meta property="og:type" content="website">
@@ -34,6 +43,10 @@
     <a href="#index">Índice</a>
     <a class="idioma" href="../index.html?lang=en" lang="en" hreflang="en">English</a>
   </nav>
+  <button class="tema" id="tema" type="button" title="Cambiar al tema claro" aria-label="Cambiar al tema claro">
+    <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.500V5M12 19v3.500M1.500 12H5M19 12h3.500M4.600 4.600L7 7M17 17l2.400 2.400M4.600 19.400L7 17M17 7l2.400-2.400"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11Z"/></svg>
+  </button>
   <a class="cabecera-descarga" href="#download">Descargar</a>
 </header>
 

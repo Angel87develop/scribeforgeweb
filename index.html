@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,16 @@
 })();
 </script>
 <meta name="description" content="Writing software for Windows. Split your story into scenes, write them in any order you like and compile them into one book. No account and no cloud.">
-<meta name="theme-color" content="#fbfbf8">
+<meta name="theme-color" content="#10141d">
+<script>
+/* Theme: dark unless the reader picked the light one. Set before the first paint. */
+try {
+  if (localStorage.getItem("theme") === "light") {
+    document.documentElement.dataset.theme = "light";
+    document.querySelector('meta[name="theme-color"]').content = "#fbfbf8";
+  }
+} catch (e) { /* Storage is blocked: dark. */ }
+</script>
 <meta property="og:title" content="ScribeForge: write your novel scene by scene">
 <meta property="og:description" content="Split your story into scenes, write them in any order you like and compile them into one book.">
 <meta property="og:type" content="website">
@@ -46,6 +55,10 @@
     <a href="#index">Index</a>
     <a class="idioma" href="es/index.html?lang=es" lang="es" hreflang="es">Español</a>
   </nav>
+  <button class="tema" id="tema" type="button" title="Switch to the light theme" aria-label="Switch to the light theme">
+    <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.500V5M12 19v3.500M1.500 12H5M19 12h3.500M4.600 4.600L7 7M17 17l2.400 2.400M4.600 19.400L7 17M17 7l2.400-2.400"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11Z"/></svg>
+  </button>
   <a class="cabecera-descarga" href="#download">Download</a>
 </header>
 
