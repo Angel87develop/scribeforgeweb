@@ -266,6 +266,13 @@ code, kbd, pre { font-family: var(--maquina); }
 .reparto-folio.filtrado p { color: var(--apagado); }
 .reparto-folio.filtrado mark.suyo { background: var(--c); color: #fff; }
 
+/* ---- Lugares ---- */
+/* Al revés que los personajes: la captura sale por la izquierda. */
+.lugares { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px clamp(28px, 4vw, 64px); align-items: end; }
+.lugares-texto p { margin-top: 18px; }
+.captura-lugares { order: -1; margin-left: calc(-1 * max(var(--lado), 50cqw - var(--ancho) / 2)); }
+.captura-lugares img { border-left: 0; }
+
 /* ---- Escribir ---- */
 .escribir { max-width: none; padding-left: 0; padding-right: 0; }
 .captura-composicion { background: #1d2430; }
@@ -425,7 +432,7 @@ code, kbd, pre { font-family: var(--maquina); }
   .menu.abierto { display: flex; }
   .menu a { padding: 13px 0; font-size: 20px; border-bottom: 1px solid var(--filete); background: none; }
   .menu .idioma { margin-left: 0; padding-left: 0; border-left: 0; border-bottom: 0; }
-  .encabezado, .personajes-texto, .portada-pie, .vistas, .reparto, .escribir-columnas, .galera, .ritmo, .archivo, .erratas, .colofon, .separadores { grid-template-columns: minmax(0, 1fr); }
+  .encabezado, .personajes-texto, .portada-pie, .vistas, .reparto, .lugares, .escribir-columnas, .galera, .ritmo, .archivo, .erratas, .colofon, .separadores { grid-template-columns: minmax(0, 1fr); }
   .separadores-texto { position: static; }
   /* La captura, entre el título y la lista: al tocar una vista se ve el cambio. */
   .vistas { row-gap: 22px; }
@@ -442,6 +449,8 @@ code, kbd, pre { font-family: var(--maquina); }
   .instalar { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, .35); padding-top: 32px; }
   .captura-mapa { margin-left: calc(50% - 50cqw); }
   .captura-mapa img { border-left: 0; }
+  .captura-lugares { order: 0; margin-left: calc(50% - 50cqw); margin-right: calc(50% - 50cqw); }
+  .captura-lugares img { border-right: 0; }
 }
 @media (max-width: 720px) {
   .mesa { grid-template-columns: minmax(0, 1fr); }
