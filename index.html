@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScribeForge: write your novel scene by scene</title>
+<script>
+/* Language: the one picked in the switch wins; otherwise the first of the browser's languages we have. English if none. */
+(function () {
+  var pedido = new URLSearchParams(location.search).get("lang"), guardado = null;
+  try {
+    if (pedido) localStorage.setItem("lang", pedido);
+    guardado = localStorage.getItem("lang");
+  } catch (e) { /* Storage is blocked: the address and the browser decide. */ }
+  var navegador = (navigator.languages || [navigator.language || "en"]).find(function (l) { return /^(en|es)\b/i.test(l); });
+  if (/^es\b/i.test(pedido || guardado || navegador || "en")) location.replace("es/index.html" + location.hash);
+})();
+</script>
+<meta name="description" content="Writing software for Windows. Split your story into scenes, write them in any order you like and compile them into one book. No account and no cloud.">
+<meta name="theme-color" content="#fbfbf8">
+<meta property="og:title" content="ScribeForge: write your novel scene by scene">
+<meta property="og:description" content="Split your story into scenes, write them in any order you like and compile them into one book.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="img/en/app-editor.webp">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="es" href="es/index.html">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Nothing+You+Could+Do&amp;family=Piazzolla:ital,opsz,wght@0,8..30,400..900;1,8..30,400..900&amp;display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+
+<header class="cabecera">
+  <a class="marca" href="#start"><img src="img/icono.png" alt="" width="28" height="28">ScribeForge</a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Sections</button>
+  <nav id="menu" class="menu" aria-label="Sections">
+    <a href="#arrange">Arrange</a>
+    <a href="#characters">Characters</a>
+    <a href="#write">Write</a>
+    <a href="#revise">Revise</a>
+    <a href="#compile">Compile</a>
+    <a href="#index">Index</a>
+    <a class="idioma" href="es/index.html?lang=es" lang="es" hreflang="es">Español</a>
+  </nav>
+  <a class="cabecera-descarga" href="#download">Download</a>
+</header>
+
+<main id="content">
+
+  <!-- Cover: the headline arrives out of order and the pencil corrects it (js/main.js). -->
+  <section class="portada" id="start">
+    <h1 class="titular" aria-label="Novels aren’t written in order.">
+      <span class="linea" aria-hidden="true">Novels<span class="nota nota-titular">much better</span></span>
+      <span class="linea" aria-hidden="true"><span class="par"><span class="voz">aren’t</span> <span class="voz">written</span></span></span>
+      <span class="linea" aria-hidden="true"><span class="par"><span class="voz">in</span> <span class="voz">order</span></span>.<svg class="lapiz" viewBox="0 0 1180 64" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="cuerpo"><path d="M150 0H1030Q1050 8 1034 16Q1062 32 1034 48Q1050 56 1030 64H150Q130 56 146 48Q118 32 146 16Q130 8 150 0Z"/></clipPath>
+        </defs>
+        <path d="M0 32L156 0V64Z" fill="#e9c791"/>
+        <path d="M0 32L156 44V64Z" fill="#cfa469"/>
+        <path d="M0 32L44 23Q38 32 44 41Z" fill="#d8361d"/>
+        <path d="M0 32L44 35.500Q42 38 44 41Z" fill="#a82410"/>
+        <path d="M1180 32L1024 0V64Z" fill="#e9c791"/>
+        <path d="M1180 32L1024 44V64Z" fill="#cfa469"/>
+        <path d="M1180 32L1136 23Q1142 32 1136 41Z" fill="#1f4690"/>
+        <path d="M1180 32L1136 35.500Q1138 38 1136 41Z" fill="#12306a"/>
+        <g clip-path="url(#cuerpo)">
+          <path d="M100 0H590V64H100Z" fill="#d8361d"/>
+          <path d="M590 0H1080V64H590Z" fill="#1f4690"/>
+          <path d="M100 0H590V16H100Z" fill="#ee5a3f"/>
+          <path d="M590 0H1080V16H590Z" fill="#3a63b0"/>
+          <path d="M100 48H590V64H100Z" fill="#a82410"/>
+          <path d="M590 48H1080V64H590Z" fill="#12306a"/>
+          <path d="M100 18.500H1080V20.500H100Z" fill="#fff" opacity=".35"/>
+        </g>
+        <text x="250" y="38.500" class="lapiz-sello">SCRIBEFORGE</text>
+        <text x="930" y="38.500" class="lapiz-sello" text-anchor="end">BICOLOR</text>
+      </svg></span>
+    </h1>
+
+    <div class="portada-pie">
+      <p class="entrada">ScribeForge is a writing program for Windows. You split the story into scenes, write them as they come to you and move them around until they fit. When it’s done, it puts them together into a single book.</p>
+      <div class="portada-accion">
+        <a class="boton" href="downloads/ScribeForge_0.1.0_x64-setup.exe" download>Download for Windows</a>
+        <p class="letra-chica">Version 0.1.0, 3.3 MB. Windows 10 and 11.<br>No account, no email.</p>
+      </div>
+    </div>
+
+    <figure class="captura captura-portada">
+      <picture><source media="(max-width: 720px)" srcset="img/en/app-editor-movil.webp" width="1000" height="1238"><img src="img/en/app-editor.webp" width="2200" height="1375" alt="The ScribeForge window: the binder with the novel’s scenes on the left, the text in the middle with the characters’ names marked in color, and the inspector on the right." fetchpriority="high"></picture>
+    </figure>
+  </section>
+
+  <!-- Arrange -->
+  <section class="seccion" id="arrange">
+    <div class="encabezado">
+      <h2>Start with the scene that’s already in your head.</h2>
+      <p>Every scene is its own document. Write the ending first, or the argument on page one hundred, and find a place for it later. Move a card and the manuscript moves with it.</p>
+    </div>
+
+    <div class="mesa">
+      <div class="mesa-fichas">
+        <p class="nota nota-fichas">go on, move them</p>
+        <ol class="fichas" id="fichas" aria-label="Scenes in the chapter. They can be reordered."></ol>
+      </div>
+      <div class="folio folio-manuscrito">
+        <p class="folio-cabecera"><span>The Bell of Bajamar</span><span>Chapter 1</span></p>
+        <div id="manuscrito"></div>
+      </div>
+      <p class="solo-lector" id="aviso-orden" role="status"></p>
+    </div>
+
+    <div class="vistas">
+      <div class="vistas-texto">
+        <h3>The same chapter, seen four ways</h3>
+        <div class="vistas-lista" role="tablist" aria-label="Views of a chapter">
+          <button role="tab" id="t-corcho" aria-controls="vista" aria-selected="true" data-img="img/en/app-corcho.webp" data-alt="Corkboard view: four cards with the title and synopsis of each scene."><b>Corkboard</b> One card per scene, with its synopsis. What you write on it never touches the text.</button>
+          <button role="tab" id="t-esquema" aria-controls="vista" aria-selected="false" tabindex="-1" data-img="img/en/app-esquema.webp" data-alt="Outliner view: a table with the synopsis, status, labels and word count of each scene."><b>Outliner</b> A table with the status, labels and word count of every document.</button>
+          <button role="tab" id="t-continuo" aria-controls="vista" aria-selected="false" tabindex="-1" data-img="img/en/app-continuo.webp" data-alt="Scrivenings view: the scenes one after another, each under a line with its title."><b>Scrivenings</b> Every scene in a row, like one long document you can revise straight through.</button>
+          <button role="tab" id="t-partido" aria-controls="vista" aria-selected="false" tabindex="-1" data-img="img/en/app-partido.webp" data-alt="The editor split in two panes, with a scene in each."><b>Split editor</b> Two documents at once, so you can check the description you already wrote in chapter two.</button>
+        </div>
+      </div>
+      <figure class="captura" id="vista" role="tabpanel" aria-labelledby="t-corcho">
+        <img src="img/en/app-corcho.webp" width="1680" height="1050" loading="lazy" alt="Corkboard view: four cards with the title and synopsis of each scene.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Characters -->
+  <section class="seccion personajes" id="characters">
+    <div class="personajes-texto">
+      <h2>Who’s who, and what they’re not saying.</h2>
+      <p>The relationship map joins your characters with lines that say what’s between them: a brother and sister, two rivals, a favor that’s still owed. Move them around, pin notes beside them or draw on top.</p>
+    </div>
+    <figure class="captura captura-mapa">
+      <picture><source media="(max-width: 720px)" srcset="img/en/app-mapa-movil.webp" width="1200" height="867"><img src="img/en/app-mapa.webp" width="2200" height="1375" loading="lazy" alt="Relationship map with six characters joined by colored lines: brother and sister, rivals, husband and wife, uncle and niece, and a favor that’s owed."></picture>
+    </figure>
+
+    <div class="reparto">
+      <div class="reparto-texto">
+        <h3>Names mark themselves</h3>
+        <p>As you write, every character shows up in their own color and the program counts how often you name them. The marks only exist on screen. They never reach the book.</p>
+        <ul class="reparto-lista" id="reparto"></ul>
+      </div>
+      <blockquote class="folio reparto-folio" id="reparto-folio">
+        <p>There was only one table left at the inn, and <mark data-p="remedios">Remedios</mark> was already sitting at it with two coffees.</p>
+        <p>“One is for you,” she said. “My husband thinks <mark data-p="nicanor">Don Nicanor</mark> hid the bell. I think you did. Sugar?”</p>
+        <p><mark data-p="tadea">Tadea</mark> sat down. The coffee was cold; it had been poured a good while ago.</p>
+        <p>“Tell <mark data-p="luque">Luque</mark> I’ll put in my own sugar.”</p>
+        <p><mark data-p="remedios">Remedios</mark> smiled for the first time in three days. From the door, <mark data-p="tadea">Tadea</mark> heard her stirring the cup that wasn’t hers.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Write -->
+  <section class="seccion escribir" id="write">
+    <figure class="captura captura-composicion">
+      <img src="img/en/app-composicion.webp" width="2200" height="1116" loading="lazy" alt="Composition mode: the page fills the whole screen, with no menus or panels.">
+    </figure>
+    <div class="escribir-columnas">
+      <div>
+        <h2>When it’s time to write, there’s only the page.</h2>
+        <p>F11 opens composition mode: your text, full screen, and nothing else. Typewriter mode keeps the line you’re on halfway up the screen, so you don’t end the night writing along the bottom edge.</p>
+      </div>
+      <div class="prueba">
+        <label for="dialogo"><b>It minds the punctuation.</b> This box follows the same rules as the editor. Type something.</label>
+        <textarea id="dialogo" rows="5" spellcheck="false" aria-describedby="reglas">“I heard twelve.”
+“It was thirteen.”
+</textarea>
+        <ul class="reglas" id="reglas">
+          <li data-regla="comillas"><kbd>"</kbd> straight quotes <span>“ ”</span></li>
+          <li data-regla="guiones"><kbd>--</kbd> two hyphens <span>—</span></li>
+          <li data-regla="puntos"><kbd>...</kbd> three periods <span>…</span></li>
+          <li data-regla="raya"><kbd>-</kbd> and a space to start <span>—</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene breaks -->
+  <section class="separadores" id="breaks">
+    <div class="separadores-texto">
+      <h2><span id="cuantos">191</span> ways to say “meanwhile.”</h2>
+      <p>Ctrl+Alt+Enter cuts the scene and leaves you at the start of the next one. The ornament takes the color and size of your type, and prints the same in PDF, Word, EPUB and HTML.</p>
+      <div class="folio separadores-folio">
+        <p>It was dry. Outside, the fog was coming up off the salt pans and it smelled of copper, like Baltasar Luque’s hands.</p>
+        <div class="corte" id="corte"></div>
+        <p>The tower had a hundred and fourteen steps and only one key.</p>
+        <p class="corte-nombre" id="corte-nombre" role="status"></p>
+      </div>
+    </div>
+    <div class="muestrario" id="muestrario"></div>
+  </section>
+
+  <!-- Revise -->
+  <section class="seccion corregir" id="revise">
+    <div class="encabezado">
+      <h2>Revise without losing the good version.</h2>
+      <p>A snapshot keeps the text exactly as it is. Then you can wreck the paragraph in peace: compare the two versions word by word and, if the old one was better, go back to it.</p>
+    </div>
+
+    <div class="galera">
+      <div class="galera-texto">
+        <div class="conmutador" role="radiogroup" aria-label="Version of the text" id="versiones">
+          <button role="radio" aria-checked="false" tabindex="-1" data-version="antes">First draft</button>
+          <button role="radio" aria-checked="true" data-version="cambios">Changes</button>
+          <button role="radio" aria-checked="false" tabindex="-1" data-version="ahora">Now</button>
+        </div>
+        <div class="folio folio-diff" id="diff" data-version="cambios">
+          <p>The night before they came to melt it down, the bell of Bajamar <del>rang thirteen times.</del> <ins>struck thirteen.</ins></p>
+          <p>Tadea counted from her bed<del>.</del><ins>, as she had counted every stroke of every night since she was seven.</ins> <del>She thought she had made a mistake.</del> <ins>Bells don’t make mistakes. Whoever pulls the rope makes mistakes, and</ins> <del>The</del> <ins>the</ins> rope was in the kitchen, hanging from a nail<ins>, ten feet away from her</ins>.</p>
+          <p>There was no wind to be heard in the stairwell<del>. The bell was gone.</del><ins>, and that only happens when the bell isn’t there to cut it in two.</ins></p>
+        </div>
+      </div>
+      <div class="margen">
+        <h3 class="solo-lector">Revision tools</h3>
+        <p class="nota-azul"><b>Comments</b> They stay in the margin, next to the sentence they’re about. They never get compiled.</p>
+        <p class="nota-azul"><b>Find and replace</b> Across the whole project, with every change in view before you accept it. It takes a snapshot first, just in case.</p>
+        <p class="nota-azul"><b>Spelling</b> In English and Spanish, with your own dictionary for the names you make up. Works offline.</p>
+      </div>
+    </div>
+
+    <div class="ritmo">
+      <figure class="captura">
+        <img src="img/en/app-estadisticas.webp" width="1400" height="958" loading="lazy" alt="Writing statistics: words written today, this week and this month, streaks, and a grid with the last twelve months.">
+      </figure>
+      <div>
+        <h3>How many words you owe today</h3>
+        <p>Set a goal and a deadline, and ScribeForge spreads what’s left over the days that remain. Replacing a word across the novel or bringing back an old version doesn’t count: only what you write does.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compile -->
+  <section class="seccion compilar" id="compile">
+    <div class="compilar-texto">
+      <h2>And in the end, one book.</h2>
+      <p>Compile joins the scenes you pick and formats them. The same text comes out as a manuscript for a publisher, an ebook or a screenplay, and you don’t touch a single indent.</p>
+      <div class="preajustes" role="radiogroup" aria-label="Output format" id="preajustes">
+        <button role="radio" aria-checked="true" data-formato="manuscrito"><b>Standard manuscript</b><span>12-point Courier, double spaced, with author, title and page in the header.</span></button>
+        <button role="radio" aria-checked="false" tabindex="-1" data-formato="ebook"><b>Ebook</b><span>A book typeface, comfortable spacing and three asterisks between scenes.</span></button>
+        <button role="radio" aria-checked="false" tabindex="-1" data-formato="guion"><b>Screenplay</b><span>Single-spaced Courier, a wide left margin and titles in capitals.</span></button>
+      </div>
+      <p class="formatos">Saves to <b>PDF</b>, <b>Word</b>, <b>EPUB</b>, <b>HTML</b>, <b>Markdown</b> or <b>text</b>.</p>
+    </div>
+    <div class="hoja-marco">
+      <article class="hoja" id="hoja" data-formato="manuscrito" aria-label="Preview of the compiled page">
+        <p class="hoja-cabecera">Author / THE BELL OF BAJAMAR / 3</p>
+        <h3 class="hoja-titulo">Thirteen Strokes</h3>
+        <p>The tower had a hundred and fourteen steps and only one key. Don Nicanor wore it around his neck, under his collar, and said he only took it off to bathe, which was his way of saying he never took it off.</p>
+        <p>The door was open. On the first step, shoes in hand, sat Abril.</p>
+        <p>“It wasn’t me,” said the girl.</p>
+        <p>“I haven’t asked you anything.”</p>
+        <p>“That’s why.”</p>
+        <p class="hoja-corte" aria-hidden="true"></p>
+        <p>Baltasar Luque arrived with the first light, on the box of a cart reinforced to carry half a ton of bronze.</p>
+        <p>“I’ve come for the deceased,” he said.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- File -->
+  <section class="seccion archivo" id="file">
+    <div class="archivo-texto">
+      <h2>Your novel is a file, and it’s on your disk.</h2>
+      <p>There’s no account to create and no server to upload anything to. The whole project lives in a single <code>.scri</code> that you can copy to a USB stick, leave in a drawer or open on another computer.</p>
+      <dl class="garantias">
+        <dt>If the power goes out</dt>
+        <dd>Before replacing your file, ScribeForge writes a separate one, reads it back and checks that it’s sound. It also keeps copies of the latest versions.</dd>
+        <dt>If you write on two computers</dt>
+        <dd>Leave the file in your OneDrive, Google Drive or Dropbox folder. ScribeForge tells you if it’s open on the other one, and won’t overwrite one version with another.</dd>
+        <dt>If you’re coming from Scrivener</dt>
+        <dd>It imports your project with its structure, texts, synopses, notes, labels and targets.</dd>
+      </dl>
+    </div>
+    <pre class="arbol" aria-label="Contents of a .scri file"><b>The Bell of Bajamar.scri</b>
+├─ manifest.json    <i>title, author, dates</i>
+├─ documents/       <i>one file per scene</i>
+├─ snapshots/       <i>the versions you kept</i>
+├─ assets/          <i>your images</i>
+└─ metadata/
+   ├─ stats.json       <i>words per day</i>
+   ├─ dictionary.json  <i>your dictionary</i>
+   ├─ timeline.json    <i>the timeline</i>
+   └─ relationship-map.json</pre>
+  </section>
+
+  <!-- Index -->
+  <section class="seccion indice" id="index">
+    <h2>Index</h2>
+    <p class="indice-nota">What’s inside, in alphabetical order. Where a book would put the page number, you get the keyboard shortcut.</p>
+    <dl class="indice-columnas">
+      <div><dt>A</dt>
+        <dd>Autosave, every 30 seconds</dd></div>
+      <div><dt>B</dt>
+        <dd><a href="#file">Backups</a></dd>
+        <dd><a href="#file">Binder</a> <kbd>Ctrl+Shift+B</kbd></dd></div>
+      <div><dt>C</dt>
+        <dd><a href="#characters">Character and place sheets</a></dd>
+        <dd>Collections and saved searches</dd>
+        <dd><a href="#revise">Comments in the margin</a> <kbd>Ctrl+Shift+M</kbd></dd>
+        <dd><a href="#compile">Compile</a> <kbd>Ctrl+Shift+P</kbd></dd>
+        <dd><a href="#write">Composition mode</a> <kbd>F11</kbd></dd>
+        <dd><a href="#arrange">Corkboard</a></dd></div>
+      <div><dt>D</dt>
+        <dd><a href="#revise">Dictionary, personal</a></dd></div>
+      <div><dt>F</dt>
+        <dd><a href="#revise">Find and replace</a> <kbd>Ctrl+H</kbd></dd>
+        <dd>Format profiles, eight</dd></div>
+      <div><dt>I</dt>
+        <dd>Icons for every document</dd>
+        <dd>Images in the text</dd>
+        <dd>Interface in English and Spanish</dd></div>
+      <div><dt>L</dt>
+        <dd>Labels and statuses, in color</dd>
+        <dd>Lines broken by a PDF, joining</dd>
+        <dd>Links between documents</dd></div>
+      <div><dt>N</dt>
+        <dd>Notes with images, for each scene</dd></div>
+      <div><dt>O</dt>
+        <dd><a href="#arrange">Outliner</a></dd></div>
+      <div><dt>P</dt>
+        <dd>Pomodoro</dd>
+        <dd>Project templates, thirty</dd>
+        <dd><a href="#write">Punctuation, automatic</a></dd></div>
+      <div><dt>Q</dt>
+        <dd>Quotations, eight styles of</dd></div>
+      <div><dt>R</dt>
+        <dd><a href="#characters">Relationship map</a> <kbd>Ctrl+Shift+G</kbd></dd></div>
+      <div><dt>S</dt>
+        <dd><a href="#breaks">Scene breaks</a> <kbd>Ctrl+Alt+Enter</kbd></dd>
+        <dd><a href="#file">Scrivener, importing from</a></dd>
+        <dd>Search the whole project <kbd>Ctrl+Shift+F</kbd></dd>
+        <dd><a href="#revise">Snapshots</a> <kbd>Ctrl+5</kbd></dd>
+        <dd><a href="#revise">Spelling in English and Spanish</a></dd>
+        <dd><a href="#arrange">Split editor</a></dd>
+        <dd><a href="#revise">Statistics, writing</a></dd>
+        <dd><a href="#arrange">Synopsis for every scene</a></dd></div>
+      <div><dt>T</dt>
+        <dd>Theme, light and dark</dd>
+        <dd>Timeline of the story <kbd>Ctrl+Shift+L</kbd></dd>
+        <dd><a href="#write">Typewriter mode</a> <kbd>Ctrl+Shift+T</kbd></dd></div>
+      <div><dt>W</dt>
+        <dd>Wallpaper of your own</dd>
+        <dd><a href="#revise">Word goals</a></dd></div>
+    </dl>
+  </section>
+
+  <!-- Errata -->
+  <section class="seccion erratas" id="errata">
+    <div class="erratas-titulo">
+      <h2>Errata</h2>
+      <p>This is version 0.1.0 and there are things it doesn’t do yet. Better to know before you download.</p>
+    </div>
+    <table class="erratas-tabla">
+      <thead><tr><th scope="col">For</th><th scope="col">Read</th></tr></thead>
+      <tbody>
+        <tr><td><del>Desktop software</del></td><td><b>Windows software.</b> There’s no installer for Mac or Linux yet.</td></tr>
+        <tr><td><del>Images in the text</del></td><td><b>Images on the screen.</b> They keep the draft company while you write, but the compiled book leaves them out.</td></tr>
+        <tr><td><del>Attachments</del></td><td><b>Image attachments.</b> You can’t keep your research PDFs inside yet.</td></tr>
+        <tr><td><del>Exports to PDF</del></td><td><b>Exports to PDF in the Latin alphabet.</b> If you write in Greek, Russian or Japanese, compile to Word.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Colophon and download -->
+  <section class="colofon" id="download">
+    <div class="colofon-texto">
+      <h2 class="solo-lector">Download ScribeForge</h2>
+      <p class="embudo">
+        <span>This first version of <b>ScribeForge</b>, 0.1.0, was</span>
+        <span>finished on the twelfth of December, two</span>
+        <span>thousand twenty-six. It is written in</span>
+        <span>Rust and TypeScript, runs on</span>
+        <span>Windows 10 and 11 and</span>
+        <span>takes up 3.3 MB.</span>
+      </p>
+      <div class="corte-colofon" id="corte-colofon" aria-hidden="true"></div>
+      <a class="boton boton-claro" href="downloads/ScribeForge_0.1.0_x64-setup.exe" download>Download ScribeForge</a>
+      <p class="letra-chica">Also available as an <a href="downloads/ScribeForge_0.1.0_x64.msi" download>MSI</a>, for installing on several computers.</p>
+    </div>
+
+    <div class="instalar">
+      <h3>If Windows stands in the way</h3>
+      <p>You’ll probably see a blue notice that says “Windows protected your PC.” It appears because the installer has no digital signature, not because it found anything wrong.</p>
+      <ol>
+        <li>Open the file you downloaded.</li>
+        <li><span>On the notice, click <b>More info</b>.</span></li>
+        <li><span>Click <b>Run anyway</b>.</span></li>
+      </ol>
+      <details>
+        <summary>Check that the file is the original</summary>
+        <p>Open PowerShell in your downloads folder and type:</p>
+        <code class="orden">Get-FileHash .\ScribeForge_0.1.0_x64-setup.exe</code>
+        <p>The result has to be this one:</p>
+        <div class="huella"><code id="huella">871925ae8f2f5062c35e4c65b51f5817fa9e6bcdb1158ea329b0b20720cd05d8</code><button type="button" id="copiar">Copy</button></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><b>ScribeForge</b> 0.1.0</p>
+  <p>The Bell of Bajamar is a novel made up to show the program. This page uses no cookies.</p>
+  <p class="pie-enlaces"><a class="idioma" href="es/index.html?lang=es" lang="es" hreflang="es">Leer en español</a> <a href="#start">Back to top</a></p>
+</footer>
+
+<script src="js/separadores.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
