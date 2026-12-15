@@ -1,0 +1,76 @@
+<!doctype html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScribeForge and your privacy</title>
+<meta name="description" content="What ScribeForge keeps, where it keeps it, and what it asks the internet.">
+<meta name="theme-color" content="#10141d">
+<script>
+/* Theme: dark unless the reader picked the light one. Set before the first paint. */
+try {
+  if (localStorage.getItem("theme") === "light") {
+    document.documentElement.dataset.theme = "light";
+    document.querySelector('meta[name="theme-color"]').content = "#fbfbf8";
+  }
+} catch (e) { /* Storage is blocked: dark. */ }
+</script>
+<link rel="alternate" hreflang="en" href="privacy.html">
+<link rel="alternate" hreflang="es" href="es/privacidad.html">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Nothing+You+Could+Do&amp;family=Piazzolla:ital,opsz,wght@0,8..30,400..900;1,8..30,400..900&amp;display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="img/icono.png" alt="" width="28" height="28">ScribeForge</a>
+  <nav class="menu menu-legal" aria-label="Language">
+    <a class="idioma" href="es/privacidad.html" lang="es" hreflang="es">Español</a>
+  </nav>
+</header>
+
+<main id="content">
+  <article class="seccion legal">
+    <h1>ScribeForge and your privacy</h1>
+    <p class="legal-fecha">Last changed on 14 December 2026</p>
+
+    <p class="legal-entrada">ScribeForge keeps what you write on your computer and nowhere else, and it sends nothing about you to anybody.</p>
+
+    <h2>What it keeps, and where</h2>
+    <ul>
+      <li><b>Your projects</b> are the <code>.scri</code> files that you save, in the folder you choose. Their backups go in a folder beside them, <code>&lt;name&gt;.backups</code>.</li>
+      <li><b>Your preferences</b> and the list of recent projects are in your user folder, in <code>%APPDATA%\com.scribeforge.app</code>. The copy from the Microsoft Store keeps them in a folder of its own, which Windows deletes when you uninstall it. Your projects stay.</li>
+      <li>None of this leaves your computer unless you take it out yourself, for example by saving a project in a folder that another program copies to the cloud.</li>
+    </ul>
+
+    <h2>What it asks the internet</h2>
+    <ul>
+      <li><b>The copy downloaded from this site</b> asks this site, once a day, which is the last version. The question carries nothing about you, your computer or your projects; like any request, it arrives with the address of your connection. If there is a new version, it downloads the installer from this site. Preferences &gt; Updates turns it off.</li>
+      <li><b>The copy from the Microsoft Store</b> asks nothing: the Store keeps it up to date.</li>
+      <li>Nothing else. There are no accounts, no statistics of use, no error reports and no advertising. Spelling works without a connection.</li>
+    </ul>
+
+    <h2>Other people's parts</h2>
+    <ul>
+      <li>ScribeForge draws its windows with Microsoft Edge WebView2, which is part of Windows. Windows, WebView2 and the Microsoft Store belong to Microsoft and follow the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</li>
+      <li>This site uses no cookies. It is served by Vercel and its letters come from Google Fonts: like every server, they receive the address of your connection to send you the page. Your browser remembers the theme and the language you choose, and nothing else.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>ScribeForge collects nothing from anybody, of any age.</p>
+
+    <h2>If this changes</h2>
+    <p>This page will say so, with the date of the change.</p>
+  </article>
+</main>
+
+<footer class="pie">
+  <p><b>ScribeForge</b></p>
+  <p class="pie-enlaces"><a class="idioma" href="es/privacidad.html" lang="es" hreflang="es">Leer en español</a> <a href="index.html">Back to the start</a></p>
+</footer>
+</body>
+</html>
